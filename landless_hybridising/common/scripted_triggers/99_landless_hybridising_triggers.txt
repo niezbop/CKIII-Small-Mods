@@ -7,10 +7,13 @@ is_valid_for_hybridising_trigger = {
 		}
 		trigger_if = {
 			limit = {
-				NAND = {
-					exists = var:special_culture
-					var:special_culture = $CULTURE$
-				}
+                AND = {
+                    NOT = { government_has_flag = government_is_landless_adventurer }
+                    NAND = {
+                        exists = var:special_culture
+                        var:special_culture = $CULTURE$
+                    }
+                }
 			}
 			custom_description = {
 				text = culture_present_in_realm_for_hybridization
