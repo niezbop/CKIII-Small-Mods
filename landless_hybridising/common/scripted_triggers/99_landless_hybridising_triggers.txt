@@ -1,4 +1,17 @@
-﻿# Checks if you could Hybridise with the culture without checking for acceptance
+﻿# Checks if you can currently hybridise with the culture
+can_hybridize_culture_trigger = {
+	is_valid_for_hybridising_trigger = {
+		CHARACTER = $CHARACTER$
+		CULTURE = $CULTURE$
+	}
+	$CHARACTER$ = {
+		culture = {
+			cultural_acceptance = { target = $CULTURE$ value >= hybridization_threshold_value }
+		}
+	}
+}
+
+# Checks if you could Hybridise with the culture without checking for acceptance
 is_valid_for_hybridising_trigger = {
 	$CHARACTER$ = {
 		culture = {
