@@ -2,10 +2,18 @@
 # root: Character
 can_diverge_culture = {
 	culture = { culture_age >= culture_divergence_cooldown }
-	custom_description = {
-		text = culture_present_in_realm_for_divergence
-		any_sub_realm_county = {
-			culture = root.culture
-		}
-	}
+    trigger_if = {
+        limit = {
+            NAND = {
+                government_has_flag = government_is_landless_adventurer
+                is_ai = no
+            }
+        }
+        custom_description = {
+            text = culture_present_in_realm_for_divergence
+            any_sub_realm_county = {
+                culture = root.culture
+            }
+        }
+    }
 }
