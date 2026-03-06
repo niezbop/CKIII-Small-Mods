@@ -11,6 +11,14 @@
 	# Convert Counties (if of same culture as recipient's old culture)
 	$CONVERTEE$ = {
 		if = {
+            limit = {
+                AND = {
+                    government_has_flag = government_is_landless_adventurer
+                    is_ai = no
+                }
+            }
+            # Do nothing, no culture spread for landless hybrids
+        else_if = {
 			limit = {
 				capital_county = {
 					save_temporary_scope_as = county_check
