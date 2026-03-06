@@ -4,11 +4,19 @@ can_hybridize_culture_trigger = {
 		CHARACTER = $CHARACTER$
 		CULTURE = $CULTURE$
 	}
-	$CHARACTER$ = {
-		culture = {
-			cultural_acceptance = { target = $CULTURE$ value >= hybridization_threshold_value }
-		}
-	}
+    trigger_if = {
+        limit = {
+            NAND = {
+                government_has_flag = government_is_landless_adventurer
+                is_ai = no
+            }
+        }
+        $CHARACTER$ = {
+            culture = {
+                cultural_acceptance = { target = $CULTURE$ value >= hybridization_threshold_value }
+            }
+        }
+    }
 }
 
 # Checks if you could Hybridise with the culture without checking for acceptance
