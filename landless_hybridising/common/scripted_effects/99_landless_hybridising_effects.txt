@@ -18,6 +18,7 @@
                 }
             }
             # Do nothing, no culture spread for landless hybrids
+        }
         else_if = {
 			limit = {
 				capital_county = {
