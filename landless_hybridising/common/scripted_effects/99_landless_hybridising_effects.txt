@@ -32,7 +32,7 @@
 			}
 			capital_county = {
 				set_county_culture = $CULTURE$
-				expand_hybrid_culture_from_origin_point = {
+				expand_new_culture_from_origin_point = {
 					CONVERTEE = $CONVERTEE$
 					CULTURE = $CULTURE$
 				}
@@ -61,7 +61,7 @@
 					}
 				}
 				set_county_culture = $CULTURE$
-				expand_hybrid_culture_from_origin_point = {
+				expand_new_culture_from_origin_point = {
 					CONVERTEE = $CONVERTEE$
 					CULTURE = $CULTURE$
 				}
@@ -88,7 +88,7 @@
 					}
 				}
 				set_county_culture = $CULTURE$
-				expand_hybrid_culture_from_origin_point = {
+				expand_new_culture_from_origin_point = {
 					CONVERTEE = $CONVERTEE$
 					CULTURE = $CULTURE$
 				}
