@@ -21,7 +21,7 @@
         }
         else_if = {
 			limit = {
-				capital_county = {
+				capital_county ?= {
 					save_temporary_scope_as = county_check
 					$CULTURE$ = {
 						any_parent_culture = {
