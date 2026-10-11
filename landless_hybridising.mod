@@ -1,4 +1,4 @@
-version="1.0.2"
+version="1.0.3"
 tags={
 	"1.18 'Crane'"
 	"1.19 'Scribe'"
