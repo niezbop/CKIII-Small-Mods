@@ -1,7 +1,6 @@
-version="1.0.4"
+version="1.1.0"
 tags={
-	"1.20 'Crozier'"
-	"1.20 'Florin'"
+	"1.21 'Florin'"
 	"Culture"
 }
 name="Landless Hybridising & Divergence"
