@@ -5,7 +5,10 @@ can_diverge_culture = {
     trigger_if = {
         limit = {
             NAND = {
-                government_has_flag = government_is_landless_adventurer
+                OR = {
+                    government_has_flag = government_is_landless_adventurer
+                    government_has_flag = government_is_merchant
+                }
                 is_ai = no
             }
         }
