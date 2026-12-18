@@ -184,39 +184,6 @@ minister_recognize_rite_virtues = {
 			}
 			custom_tooltip = minister_compel_religious_uniformity_effect_desc
 		}
-		scope:province.duchy ?= {
-			every_de_jure_county = {
-				if = {
-					limit = { faith != scope:owner.top_liege.faith }
-					set_county_faith = scope:owner.top_liege.faith
-					set_county_rite = scope:owner.top_liege.rite
-				}
-				else_if = {
-					limit = { rite != scope:owner.top_liege.rite }
-					set_county_rite = scope:owner.top_liege.rite
-					add_county_modifier = {
-						modifier = tgp_compelled_religious_uniformity_county_modifier
-						years = 10
-					}
-				}
-				else = {
-					change_county_control = 5
-					add_county_modifier = {
-						modifier = tgp_compelled_religious_uniformity_county_modifier
-						years = 10
-					}
-				}
-			}
-		}
-		scope:founder ?= {
-			if = {
-				limit = {
-					tgp_is_any_minister = yes
-					is_alive = yes # this is actually necessary, because they remain the scope character and accessible even after death
-				}
-				change_influence = minister_influence_gain_value
-			}
-		}
 	}
 
 	project_contributions = {
