@@ -1,21 +1,10 @@
 ﻿@msg_completion_effect_generic = "event:/DLC/EP4/SFX/Stingers/China/tgp_mx_sting_finishing_great_project_generic"
 
-@great_project_china_icon = "gfx/interface/icons/great_projects/city_china.dds"
-@great_project_default_icon = "gfx/interface/icons/great_projects/_default.dds"
-@great_project_campaign_icon = "gfx/interface/icons/court_position_types/grand_guardian_court_position.dds"
-@great_project_sinicize_icon = "gfx/interface/icons/court_position_types/minister_bureaucrat_court_position.dds"
-@great_project_control_icon = "gfx/interface/icons/icon_game_concept_house_realm_county_control.dds"
 @great_project_compel_religious_uniformity_icon = "gfx/interface/icons/court_position_types/court_guru_court_position.dds"
 
-@default_illustration = "gfx/interface/illustrations/great_projects/asia_great_project_default.dds"
-@city_china_illustration = "gfx/interface/illustrations/holding_types/tgp_city_china.dds"
-@castle_china_illustration = "gfx/interface/illustrations/holding_types/tgp_castle_china.dds"
-@sinicize_illustration = "gfx/interface/illustrations/event_story/tgp_dynastic_cycle_stability.dds"
-@camp_asia_illustration = "gfx/interface/illustrations/event_scenes/tgp_camp_asia.dds"
-@develop_communities_default = "gfx/interface/illustrations/event_scenes/ep3_medi_market.dds"
 @compel_religious_uniformity_illustration = "gfx/interface/illustrations/holding_types/tgp_chinese_pagoda.dds"
 
-minister_compel_religious_uniformity = {
+minister_recognize_rite_virtues = {
 	icon = {
 		reference = @great_project_compel_religious_uniformity_icon
 	}
@@ -23,10 +12,12 @@ minister_compel_religious_uniformity = {
 		reference = @compel_religious_uniformity_illustration
 	}
 
-	name = minister_compel_religious_uniformity_name
+	name = minister_recognize_rite_virtues_name
 
 	is_shown = {
 		has_tgp_dlc_trigger = yes
+        # Your faith does not already have the immaterial harmony doctrine
+        NOT = { rite_has_doctrine = special_doctrine_immaterial_harmony }
 		# You are the hegemon or the relevant minister
 		OR = {
 			has_title = title:h_china
@@ -45,7 +36,7 @@ minister_compel_religious_uniformity = {
 			NOT = {
 				any_great_project = {
 					count >= 2
-					great_project_type = minister_compel_religious_uniformity
+					great_project_type = minister_recognize_rite_virtues
 				}
 			}
 		}
@@ -61,20 +52,20 @@ minister_compel_religious_uniformity = {
 					situation_current_phase = situation_dynastic_cycle_phase_stability_advancement
 				}
 			}
-			NOT = { is_planning_great_project = minister_compel_religious_uniformity }
+			NOT = { is_planning_great_project = minister_recognize_rite_virtues }
 		}
 		trigger_else = { # Otherwise, only a single project at a time
 			NOR = {
-				is_planning_great_project = minister_compel_religious_uniformity
+				is_planning_great_project = minister_recognize_rite_virtues
 				custom_tooltip = {
 					text = only_single_great_project_type_allowed
 					any_great_project = {
-						great_project_type = minister_compel_religious_uniformity
+						great_project_type = minister_recognize_rite_virtues
 					}
 				}
 			}
 		}
-		# If you are the hegemon, you must have a minister of works appointed
+		# If you are the hegemon, you must have a minister of rites appointed
 		trigger_if = {
 			limit = {
 				has_title = title:h_china
@@ -86,46 +77,9 @@ minister_compel_religious_uniformity = {
 		}
 	}
 
+    # Only valid location is top realm capital
 	is_location_valid = {
-		scope:province = {
-			county = {
-				custom_tooltip = {
-					text = not_same_faith_as_top_liege_desc
-					faith != root.top_liege.faith
-				}
-			}
-			root.top_liege = {
-				completely_controls = scope:province.duchy
-			}
-			custom_tooltip = {
-				text = GREAT_PROJECT_CAN_PLAN
-				NOT = {
-					duchy = {
-						any_in_de_jure_hierarchy = {
-							tier = tier_barony
-							title_province = {
-								any_great_project_in_province = {
-									great_project_type = minister_compel_religious_uniformity
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-		trigger_if = {
-			limit = {
-				scope:founder = {
-					is_ai = yes
-				}
-			}
-			scope:province.county.faith = {
-				faith_hostility_level = {
-					target = scope:founder.top_liege.faith
-					value >= faith_hostile_level
-				}
-			}
-		}
+		scope:province = scope:owner.capital_province
 	}
 
 	is_valid = {
@@ -193,23 +147,28 @@ minister_compel_religious_uniformity = {
 				root = { set_variable = project_founded_by_minister }
 			}
 		}
+        set_variable = {
+            name = target_rite
+            value = scope:founder.rite
+        }
 	}
 
 	on_start_build = {
 	}
 
 	on_complete = {
-		situation:dynastic_cycle = {
-			if = {
-				limit = {
-					situation_top_has_catalyst = catalyst_minister_compel_religious_uniformity
-				}
-				trigger_situation_catalyst = {
-					catalyst = catalyst_minister_compel_religious_uniformity
-					character = scope:founder
-				}
-			}
-		}
+        # TODO: Consider implementing dynastic cycle catalyst
+		#situation:dynastic_cycle = {
+		#	if = {
+		#		limit = {
+		#			situation_top_has_catalyst = catalyst_minister_compel_religious_uniformity
+		#		}
+		#		trigger_situation_catalyst = {
+		#			catalyst = catalyst_minister_compel_religious_uniformity
+		#			character = scope:founder
+		#		}
+		#	}
+		#}
 		if = {
 			limit = {
 				scope:founder = scope:founder.top_liege
