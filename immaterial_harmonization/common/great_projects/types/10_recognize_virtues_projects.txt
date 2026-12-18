@@ -198,6 +198,7 @@ minister_recognize_rite_virtues = {
 	project_contributions = {
 		religious_liason = {
 			contributor_is_valid = {
+                rite = root.var:target_rite
 			}
 
 			cost = {
@@ -228,7 +229,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-								target = root.top_liege.faith
+								target = root.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
@@ -248,6 +249,7 @@ minister_recognize_rite_virtues = {
 		}
 		construct_new_shrines = {
 			contributor_is_valid = {
+                rite = root.var:target_rite
 			}
 
 			cost = {
@@ -312,7 +314,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-								target = root.top_liege.faith
+								target = root.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
@@ -330,8 +332,9 @@ minister_recognize_rite_virtues = {
 				hegemony = 3
 			}
 		}
-		investigate_improper_rites = {
+		promote_rite = {
 			contributor_is_valid = {
+                rite = root.var:target_rite
 			}
 
 			cost = {
@@ -363,90 +366,7 @@ minister_recognize_rite_virtues = {
 				}
 			}
 
-			on_complete = {
-				if = {
-					limit = { is_alive = yes }
-					send_interface_toast = {
-						type = msg_great_project_reward
-						left_icon = root
-						right_icon = scope:great_project.great_project_location.duchy
-
-						if = {
-							limit = {
-								has_trait = governor
-							}
-							increase_governance_effect = { VALUE = 10 }
-						}
-						else_if = {
-							limit = {
-								government_has_flag = government_has_influence
-							}
-							change_influence = monumental_influence_gain
-						}
-						else = {
-							add_prestige = major_prestige_gain
-						}
-					}
-				}
-			}
-
-			ai_will_do = {
-				value = chinese_great_projects_contribution_ai_will_do_base_value
-				if = {
-					limit = {
-						faith = {
-							faith_hostility_level = {
-								target = root.top_liege.faith
-								value >= faith_hostile_level
-							}
-						}
-					}
-					add = -100
-				}
-			}
-
-			ai_check_interval_by_tier = {
-				barony = 0
-				county = 18
-				duchy = 12
-				kingdom = 6
-				empire = 3
-				hegemony = 3
-			}
-		}
-		promote_faithful_relocation = {
-			contributor_is_valid = {
-			}
-
-			cost = {
-				treasury_or_gold = {
-					value = great_project_base_contribution_cost
-					multiply = 0.25
-				}
-			}
-
-			contributor_cooldown = 0
-
-			is_required = no
-
-			on_contribution_funded = {
-				custom_tooltip = great_project_construction_time_is_reduced_desc
-				if = {
-					limit = {
-						this != scope:owner
-						this != scope:founder
-					}
-					scope:owner ?= {
-						send_interface_toast = {
-							type = msg_great_project_contributed
-							desc = great_project_contributed_msg_desc
-							left_icon = root
-							right_icon = scope:great_project.great_project_location.county
-						}
-					}
-				}
-			}
-
+            # TODO: Change completion effect to conversion in own duchy
 			on_complete = {
 				if = {
 					limit = { is_alive = yes }
@@ -480,7 +400,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-								target = root.top_liege.faith
+                                target = root.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
@@ -536,10 +456,8 @@ minister_recognize_rite_virtues = {
 			add = -10
 		}
 		if = {
-			limit = {
-				faith != root.top_liege.faith
-			}
-			multiply = 0
+			limit = { rite = root.top_liege.rite }
+			multiply = 2
 		}
 		if = {
 			limit = {
