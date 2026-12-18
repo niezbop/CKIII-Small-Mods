@@ -89,6 +89,15 @@ minister_recognize_rite_virtues = {
 	}
 
 	cost = {
+        influence = {
+            value = major_influence_value
+            if = {
+                limit = {
+                    has_title = title:h_china
+                }
+                multiply = 0.5
+            }
+        }
 		treasury_or_gold = {
 			value = great_project_base_starting_cost
 			multiply = 0.2
