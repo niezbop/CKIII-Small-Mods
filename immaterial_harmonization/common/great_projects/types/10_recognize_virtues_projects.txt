@@ -17,7 +17,7 @@ minister_recognize_rite_virtues = {
 	is_shown = {
 		has_tgp_dlc_trigger = yes
         # Your faith does not already have the immaterial harmony doctrine
-        NOT = { rite_has_doctrine = special_doctrine_immaterial_harmony }
+        NOT = { rite = { rite_has_doctrine = special_doctrine_immaterial_harmony } }
 		# You are the hegemon or the relevant minister
 		OR = {
 			has_title = title:h_china
