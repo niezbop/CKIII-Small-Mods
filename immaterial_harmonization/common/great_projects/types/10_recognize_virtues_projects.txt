@@ -231,7 +231,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-								target = root.var:target_rite.faith
+								target = scope:great_project.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
@@ -315,7 +315,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-								target = root.var:target_rite.faith
+								target = scope:great_project.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
@@ -400,7 +400,7 @@ minister_recognize_rite_virtues = {
 					limit = {
 						faith = {
 							faith_hostility_level = {
-                                target = root.var:target_rite.faith
+                                target = scope:great_project.var:target_rite.faith
 								value >= faith_hostile_level
 							}
 						}
