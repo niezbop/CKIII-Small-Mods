@@ -178,6 +178,9 @@ minister_recognize_rite_virtues = {
 		#		}
 		#	}
 		#}
+        scope:great_project.var:target_rite = {
+            add_rite_doctrine = special_doctrine_immaterial_harmony
+        }
 		if = {
 			limit = {
 				scope:founder = scope:founder.top_liege
